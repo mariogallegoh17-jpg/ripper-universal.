@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>RIPPER UNIVERSAL</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--panel2:#22252c;--line:#30343d;--txt:#f4f5f7;--muted:#a4a9b3;--red:#e33b45;--red2:#a91f2a;--green:#3bc58a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#24202a 0,#101114 55%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{width:min(1100px,100%);margin:auto;padding:22px 15px 50px}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#ff515b,#9d1420);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 28px #c22a3540}.brand h1{font-size:22px;letter-spacing:1.5px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:11px;letter-spacing:1.3px}.panel{background:#191b20eF;border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:17px;box-shadow:0 12px 40px #0003}.section-title{font-weight:750;margin:0 0 12px;font-size:15px}.fieldlabel{display:block;color:var(--muted);font-size:12px;margin:11px 0 6px}input,select{width:100%;background:#101216;border:1px solid #393e48;color:var(--txt);border-radius:10px;padding:13px;font:inherit;min-width:0}input:focus,select:focus{outline:2px solid #e33b4566;border-color:var(--red)}.urlrow{display:flex;gap:8px}.urlrow input{flex:1}.btn{border:0;border-radius:10px;padding:12px 15px;background:var(--red);color:white;font-weight:750;font-size:14px;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#30343d}.btn.ghost{background:transparent;border:1px solid var(--line)}.btn.full{width:100%;margin-top:12px}.settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.hint{color:var(--muted);font-size:12px;line-height:1.5}.status{margin-top:12px;padding:10px 12px;background:#111318;border-radius:9px;color:var(--muted);font-size:13px;white-space:pre-wrap}.progress{height:5px;background:#30343d;border-radius:9px;overflow:hidden;margin-top:10px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red2),#ff6870);transition:width .2s}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}.stats{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:12px 0}.stats b{color:var(--txt)}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.item{border:1px solid var(--line);background:#14161b;border-radius:12px;overflow:hidden;min-width:0}.thumb{width:100%;aspect-ratio:4/3;object-fit:contain;background:#0b0c0f;display:block}.itembody{padding:9px}.itemtop{display:flex;align-items:flex-start;gap:8px}.itemtop input{width:19px;height:19px;margin:1px 0 0;accent-color:var(--red);flex:0 0 auto}.filename{font-size:12px;font-weight:700;overflow-wrap:anywhere}.meta{color:var(--muted);font-size:11px;line-height:1.45;margin-top:5px}.tag{display:inline-block;border:1px solid #454a55;border-radius:20px;padding:2px 7px;font-size:10px;color:#c9cdd5;margin:5px 4px 0 0}.empty{text-align:center;padding:28px 12px;color:var(--muted)}.warning{color:#ffd28a}.hidden{display:none!important}.footer{text-align:center;color:#737985;font-size:11px;margin:22px 0}.thumbbtn{display:block;width:100%;padding:0;border:0;background:#0b0c0f;cursor:zoom-in}.itemactions{display:flex;gap:6px;margin-top:9px}.itemactions .btn{flex:1;padding:9px 7px;font-size:11px}.modal{position:fixed;inset:0;background:#050608ed;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}.modalbox{width:min(100%,900px);max-height:95dvh;overflow:auto;background:#191b20;border:1px solid #424752;border-radius:15px;padding:12px}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.modalimg{display:block;width:100%;max-height:72dvh;object-fit:contain;background:#090a0c;border-radius:8px}.modalmeta{font-size:12px;color:var(--muted);margin:9px 0}.modalactions{display:flex;gap:8px}.modalactions>*{flex:1}.checkline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:12px}.checkline input{width:17px;height:17px;accent-color:var(--red)}
+@media(min-width:650px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}.settings{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:420px){.urlrow{flex-direction:column}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.brand h1{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><div class="mark">⌕</div><div><h1>RIPPER UNIVERSAL</h1><p>IMAGE DISCOVERY & EXTRACTION</p></div></header>
+
+<section class="panel">
+<h2 class="section-title">01 / Página de origen</h2>
+<label class="fieldlabel" for="api">Dirección del motor (API)</label>
+<input id="api" placeholder="https://tu-servidor.example.com" autocomplete="url">
+<div class="hint">El HTML necesita un motor externo para analizar páginas de otros dominios. Pega aquí la dirección de tu servidor cuando lo hayas desplegado.</div>
+<label class="fieldlabel" for="url">URL de la página pública</label>
+<div class="urlrow"><input id="url" placeholder="https://sitio.com/galeria" inputmode="url" autocomplete="url"><button class="btn" id="analyze">ANALIZAR</button></div>
+<div class="status" id="status" aria-live="polite">Listo. Configura la dirección del motor para comenzar.</div>
+<div class="progress"><i id="progress"></i></div>
+</section>
+
+<section class="panel">
+<h2 class="section-title">02 / Calidad y filtros</h2>
+<div class="settings">
+<div><label class="fieldlabel" for="minw">Ancho mínimo (px)</label><input id="minw" type="number" min="0" value="300"></div>
+<div><label class="fieldlabel" for="minh">Alto mínimo (px)</label><input id="minh" type="number" min="0" value="200"></div>
+<div><label class="fieldlabel" for="maxw">Ancho máximo (px)</label><input id="maxw" type="number" min="0" placeholder="Sin límite"></div>
+<div><label class="fieldlabel" for="maxh">Alto máximo (px)</label><input id="maxh" type="number" min="0" placeholder="Sin límite"></div>
+<div><label class="fieldlabel" for="maxmb">Peso máximo (MB)</label><input id="maxmb" type="number" min="0" step=".5" placeholder="Sin límite"></div>
+<div><label class="fieldlabel" for="format">Formato</label><select id="format"><option value="all">Todos</option><option value="jpg">JPG / JPEG</option><option value="png">PNG</option><option value="webp">WEBP</option><option value="avif">AVIF</option></select></div>
+<div><label class="fieldlabel" for="sort">Ordenar por</label><select id="sort"><option value="resolution">Mayor resolución</option><option value="size">Mayor peso</option><option value="width">Mayor ancho</option></select></div>
+<div><label class="fieldlabel" for="mode">Análisis</label><select id="mode"><option value="auto">Automático</option><option value="static">HTML directo</option><option value="browser">Navegador avanzado</option></select></div>
+</div>
+<label class="checkline"><input id="includeSmall" type="checkbox"> Incluir imágenes pequeñas e iconos</label>
+<label class="checkline"><input id="scrollPage" type="checkbox" checked> Intentar descubrir contenido de carga diferida (modo navegador)</label>
+<p class="hint">Los límites máximos filtran los resultados; no amplían ni reducen artificialmente las fotografías. La opción «máxima resolución» compara las variantes detectadas de cada imagen.</p>
+</section>
+
+<section class="panel">
+<div class="toolbar"><h2 class="section-title" style="margin:0">03 / Imágenes encontradas</h2><div><button class="btn ghost" id="all">Todas</button> <button class="btn ghost" id="none">Ninguna</button></div></div>
+<div class="stats"><span>Encontradas: <b id="count">0</b></span><span>Seleccionadas: <b id="selected">0</b></span><span>Resolución: <b id="highres">—</b></span></div>
+<div id="gallery" class="gallery"><div class="empty" style="grid-column:1/-1">Todavía no hay resultados. Introduce una URL y pulsa ANALIZAR.</div></div>
+<button class="btn full" id="download" disabled>DESCARGAR SELECCIÓN EN ZIP</button>
+<p class="hint">Las descargas se preparan en el servidor para evitar que el navegador móvil bloquee archivos de distintos dominios. Solo se descargarán las imágenes seleccionadas.</p>
+</section>
+<div id="previewModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Vista previa de imagen">
+  <div class="modalbox">
+    <div class="modalhead"><strong id="previewTitle">Vista previa</strong><button class="btn secondary" id="closePreview">CERRAR ✕</button></div>
+    <img id="previewImage" class="modalimg" alt="Imagen ampliada">
+    <div id="previewMeta" class="modalmeta"></div>
+    <div class="modalactions"><button class="btn" id="previewDownload">DESCARGAR ESTA VERSIÓN</button><button class="btn secondary" id="openOriginal">ABRIR ORIGINAL</button></div>
+    <p class="hint">Se muestra la URL de imagen de mayor tamaño que el motor haya devuelto para este resultado. La identificación de variantes del mismo archivo depende de los datos que exponga la página.</p>
+  </div>
+</div>
+<p class="footer">RIPPER UNIVERSAL · Utiliza únicamente contenido al que tengas derecho de acceso y descarga.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let results=[];
+function apiBase(){return $('api').value.trim().replace(/\/+$/,'')}
+function setStatus(s,p){$('status').textContent=s;if(p!==undefined)$('progress').style.width=Math.max(0,Math.min(100,p))+'%'}
+function selected(){return [...document.querySelectorAll('.pick:checked')].map(x=>Number(x.dataset.index))}
+function updateStats(){ $('count').textContent=results.length; $('selected').textContent=selected().length; $('download').disabled=!selected().length; const max=results.reduce((m,x)=>Math.max(m,(x.width||0)*(x.height||0)),0);$('highres').textContent=max?Math.round(max/1e6*10)/10+' MP':'—'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const g=$('gallery');if(!results.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">No se encontraron imágenes con los filtros actuales.</div>';updateStats();return}
+g.innerHTML=results.map((x,i)=>`<article class="item"><button class="thumbbtn" data-preview="${i}" aria-label="Ampliar imagen"><img class="thumb" loading="lazy" src="${esc(x.preview_url||x.url)}" alt="Miniatura ${i+1}"></button><div class="itembody"><div class="itemtop"><input class="pick" type="checkbox" data-index="${i}" checked><div class="filename">${esc(x.filename||'imagen-'+(i+1))}</div></div><div class="meta">${x.width||'?'} × ${x.height||'?'} px · ${x.size_bytes?((x.size_bytes/1048576).toFixed(2)+' MB'):'peso desconocido'}<br>${esc(x.format||'formato desconocido')}</div><span class="tag">${esc(x.source||'página')}</span>${x.original?' <span class="tag">posible original</span>':''}<div class="itemactions"><button class="btn secondary" data-preview="${i}">VER</button><button class="btn" data-download="${i}">DESCARGAR</button></div></div></article>`).join('');
+g.querySelectorAll('.pick').forEach(c=>c.addEventListener('change',updateStats));
+g.querySelectorAll('[data-preview]').forEach(b=>b.addEventListener('click',()=>openPreview(Number(b.dataset.preview))));
+g.querySelectorAll('[data-download]').forEach(b=>b.addEventListener('click',()=>downloadOne(Number(b.dataset.download))));
+updateStats()}
+async function analyze(){const base=apiBase(),url=$('url').value.trim();if(!base){setStatus('Falta la dirección del motor API. Primero despliega el servicio y pega su URL.');return}if(!/^https?:\/\//i.test(url)){setStatus('Introduce una URL completa que comience por https:// o http://');return}
+$('analyze').disabled=true;results=[];render();setStatus('Analizando la página y buscando variantes de mayor resolución…',12);
+try{const body={url,mode:$('mode').value,scroll:$('scrollPage').checked,include_small:$('includeSmall').checked,min_width:+$('minw').value||0,min_height:+$('minh').value||0,max_width:+$('maxw').value||0,max_height:+$('maxh').value||0,max_mb:+$('maxmb').value||0,format:$('format').value};
+const r=await fetch(base+'/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.detail||'Error del motor');results=data.images||[];const sort=$('sort').value;results.sort((a,b)=>sort==='size'?(b.size_bytes||0)-(a.size_bytes||0):sort==='width'?(b.width||0)-(a.width||0):(b.width*b.height)-(a.width*a.height));render();setStatus(`Análisis terminado. ${results.length} imágenes cumplen los filtros.${data.warnings?.length?'\nAvisos: '+data.warnings.join(' · '):''}`,100)}
+catch(e){setStatus('No se pudo analizar: '+e.message+'\nComprueba que el motor esté activo, que la URL sea pública y que el servidor permita solicitudes desde este origen.')}
+finally{$('analyze').disabled=false}}
+
+let previewIndex=-1;
+function openPreview(i){
+  const x=results[i]; if(!x)return; previewIndex=i;
+  $('previewTitle').textContent=x.filename||'Imagen';
+  $('previewImage').src=x.url;
+  $('previewMeta').textContent=`${x.width||'?'} × ${x.height||'?'} px · ${x.size_bytes?((x.size_bytes/1048576).toFixed(2)+' MB'):'peso desconocido'} · ${x.format||'formato desconocido'}`;
+  $('previewModal').classList.remove('hidden');
+}
+function closePreview(){ $('previewModal').classList.add('hidden'); $('previewImage').removeAttribute('src'); previewIndex=-1; }
+async function downloadOne(i){
+  const x=results[i]; if(!x)return;
+  await downloadItems([x]);
+}
+
+async function downloadZip(){const ids=selected();if(!ids.length)return; await downloadItems(ids.map(i=>results[i]));}
+async function downloadItems(items){if(!items.length)return;const base=apiBase();$('download').disabled=true;setStatus('Preparando descarga de '+items.length+' imagen(es)…',30);
+try{const r=await fetch(base+'/api/download.zip',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({images:items.map(x=>({url:x.url,filename:x.filename}))})});if(!r.ok){let msg='No se pudo preparar el ZIP';try{msg=(await r.json()).detail||msg}catch{}throw Error(msg)}
+const blob=await r.blob(),link=document.createElement('a'),obj=URL.createObjectURL(blob);link.href=obj;link.download=items.length===1?((items[0].filename||'imagen').replace(/[^a-zA-Z0-9._-]/g,'_')+'.zip'):'ripper-universal.zip';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(obj),30000);setStatus('Descarga preparada. Si el navegador pregunta, confirma la descarga.',100)}
+catch(e){setStatus('Error al descargar: '+e.message)}finally{$('download').disabled=!selected().length}}
+$('analyze').addEventListener('click',analyze);$('download').addEventListener('click',downloadZip);
+$('closePreview').addEventListener('click',closePreview);
+$('previewModal').addEventListener('click',e=>{if(e.target===$('previewModal'))closePreview()});
+$('previewDownload').addEventListener('click',()=>{if(previewIndex>=0)downloadOne(previewIndex)});
+$('openOriginal').addEventListener('click',()=>{if(previewIndex>=0)window.open(results[previewIndex].url,'_blank','noopener')});
+
+$('all').onclick=()=>{document.querySelectorAll('.pick').forEach(x=>x.checked=true);updateStats()};$('none').onclick=()=>{document.querySelectorAll('.pick').forEach(x=>x.checked=false);updateStats()};
+$('sort').addEventListener('change',()=>{const s=$('sort').value;results.sort((a,b)=>s==='size'?(b.size_bytes||0)-(a.size_bytes||0):s==='width'?(b.width||0)-(a.width||0):(b.width*b.height)-(a.width*a.height));render()});
+</script>
+</body></html>
